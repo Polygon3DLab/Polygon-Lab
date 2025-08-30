@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polygon Lab</title>
+</head>
+<body>
+  <h1>Polygon Lab</h1>
+  <p>Polygon 3D Lab</p>
+  <p>Preço: 10 €</p>
+
+  <!-- Botão Stripe Checkout -->
+  <button id="checkout-button">Comprar com Stripe</button>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe("SUA_CHAVE_PUBLICA_STRIPE_AQUI"); 
+
+    document.getElementById("checkout-button").addEventListener("click", () => {
+      fetch("https://SUA_FUNCAO_BACKEND.com/create-checkout-session", {
+        method: "POST",
+      })
+      .then((res) => res.json())
+      .then((session) => {
+        return stripe.redirectToCheckout({ sessionId: session.id });
+      })
+      .catch((err) => console.error(err));
+    });
+  </script>
+</body>
+</html>
